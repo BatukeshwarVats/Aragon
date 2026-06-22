@@ -1,0 +1,95 @@
+<div id="cap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1120" font-family="ui-sans-serif, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#8b97ad"/>
+    </marker>
+    <style>
+      .layer{fill:#121826;stroke:#222c3f;stroke-width:1.5}
+      .box{fill:#1a2233;stroke:#2b3850;stroke-width:1.5}
+      .accent{fill:#1d2440;stroke:#6d7cff;stroke-width:1.5}
+      .warn{fill:#2a2238;stroke:#a855f7;stroke-width:1.5}
+      .lbl{fill:#e8edf6;font-size:18px;font-weight:600}
+      .sub{fill:#8b97ad;font-size:12.5px}
+      .tag{fill:#a3acff;font-size:12px;font-weight:600;letter-spacing:1px}
+      .small{fill:#c7d0e0;font-size:13px}
+      .flow{stroke:#8b97ad;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .flowac{stroke:#6d7cff;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .flbl{fill:#8b97ad;font-size:12px}
+    </style>
+  </defs>
+  <rect width="1480" height="1120" fill="#0a0e16"/>
+  <text x="40" y="46" fill="#e8edf6" font-size="25" font-weight="700">Aragon Support Intelligence — Scalable Architecture</text>
+  <text x="40" y="72" class="sub">Postgres + pgvector · Celery/Redis workers · streaming ingest · OpenAI-compatible LLM with automatic failover</text>
+
+  <rect class="accent" x="610" y="96" width="240" height="46" rx="12"/>
+  <text x="730" y="125" text-anchor="middle" class="lbl">👤 User (Browser)</text>
+
+  <!-- FRONTEND -->
+  <rect class="layer" x="40" y="168" width="1400" height="120" rx="18"/>
+  <text x="62" y="194" class="tag">FRONTEND · Next.js + Tailwind + Recharts</text>
+  <rect class="box" x="62" y="208" width="320" height="62" rx="10"/><text x="80" y="234" class="small" font-weight="600">Overview</text><text x="80" y="254" class="sub">KPIs · volume · reply times · CSAT</text>
+  <rect class="box" x="398" y="208" width="320" height="62" rx="10"/><text x="416" y="234" class="small" font-weight="600">Agent Performance</text><text x="416" y="254" class="sub">speed · resolution · CSAT</text>
+  <rect class="box" x="734" y="208" width="330" height="62" rx="10"/><text x="752" y="234" class="small" font-weight="600">Org &amp; Product Insights</text><text x="752" y="254" class="sub">products · issues · requests</text>
+  <rect class="box" x="1080" y="208" width="344" height="62" rx="10"/><text x="1098" y="234" class="small" font-weight="600">Chat with Data</text><text x="1098" y="254" class="sub">RAG Q&amp;A + cited sources</text>
+
+  <rect class="box" x="520" y="312" width="440" height="40" rx="10"/>
+  <text x="740" y="337" text-anchor="middle" class="sub">Next.js proxy  /api/*  →  FastAPI (one origin)</text>
+
+  <!-- BACKEND API -->
+  <rect class="layer" x="40" y="376" width="900" height="150" rx="18"/>
+  <text x="62" y="402" class="tag">API · FastAPI (stateless — scale horizontally)</text>
+  <rect class="box" x="62" y="416" width="200" height="92" rx="10"/><text x="78" y="440" class="small" font-weight="600">ingest.py</text><text x="78" y="460" class="sub">streaming parse</text><text x="78" y="478" class="sub">(ijson), upsert</text><text x="78" y="498" class="flbl">/upload /reset</text>
+  <rect class="box" x="278" y="416" width="200" height="92" rx="10"/><text x="294" y="440" class="small" font-weight="600">analytics / insights</text><text x="294" y="460" class="sub">SQL GROUP BY +</text><text x="294" y="478" class="sub">percentile_cont</text><text x="294" y="498" class="flbl">/overview /insights</text>
+  <rect class="box" x="494" y="416" width="200" height="92" rx="10"/><text x="510" y="440" class="small" font-weight="600">dispatch (tasks)</text><text x="510" y="460" class="sub">enqueue Celery</text><text x="510" y="478" class="sub">jobs to Redis</text><text x="510" y="498" class="flbl">/enrich /chat/index</text>
+  <rect class="box" x="710" y="416" width="214" height="92" rx="10"/><text x="726" y="440" class="small" font-weight="600">chat.py</text><text x="726" y="460" class="sub">hybrid RAG:</text><text x="726" y="478" class="sub">stats + pgvector</text><text x="726" y="498" class="flbl">/chat</text>
+
+  <!-- WORKERS -->
+  <rect class="warn" x="970" y="376" width="470" height="150" rx="18"/>
+  <text x="992" y="402" class="tag" fill="#c4b5fd">WORKERS · Celery (durable, multi-worker)</text>
+  <rect class="box" x="992" y="416" width="200" height="92" rx="10"/><text x="1008" y="440" class="small" font-weight="600">enrich_conversation</text><text x="1008" y="460" class="sub">1 task / conversation</text><text x="1008" y="478" class="sub">retry on failure</text><text x="1008" y="498" class="flbl">→ LLM (failover)</text>
+  <rect class="box" x="1208" y="416" width="216" height="92" rx="10"/><text x="1224" y="440" class="small" font-weight="600">index_batch</text><text x="1224" y="460" class="sub">embed batches</text><text x="1224" y="478" class="sub">→ pgvector</text><text x="1224" y="498" class="flbl">scale = +workers</text>
+
+  <!-- DATA -->
+  <rect class="layer" x="40" y="566" width="660" height="150" rx="18"/>
+  <text x="62" y="592" class="tag">DATA · Postgres 16 + pgvector</text>
+  <rect class="box" x="62" y="606" width="300" height="92" rx="10"/><text x="78" y="630" class="small" font-weight="600">Relational tables</text><text x="78" y="650" class="sub">conversations, messages, agents,</text><text x="78" y="668" class="sub">customers, enrichment, entities</text><text x="78" y="688" class="sub">(indexed; pooled connections)</text>
+  <rect class="accent" x="378" y="606" width="306" height="92" rx="10"/><text x="394" y="630" class="small" font-weight="600">conversation_vectors</text><text x="394" y="650" class="sub">vector(768) column</text><text x="394" y="668" class="sub">HNSW cosine index</text><text x="394" y="688" class="sub">ANN search via  &lt;=&gt;</text>
+
+  <!-- REDIS -->
+  <rect class="warn" x="724" y="566" width="220" height="150" rx="18"/>
+  <text x="746" y="592" class="tag" fill="#c4b5fd">QUEUE · Redis</text>
+  <rect class="box" x="746" y="606" width="176" height="92" rx="10"/><text x="762" y="630" class="small" font-weight="600">broker + results</text><text x="762" y="650" class="sub">durable task queue</text><text x="762" y="668" class="sub">job progress</text><text x="762" y="688" class="sub">(persisted)</text>
+
+  <!-- LLM -->
+  <rect class="layer" x="968" y="566" width="472" height="150" rx="18"/>
+  <text x="990" y="592" class="tag">LLM · OpenAI-compatible + auto-failover (llm.py)</text>
+  <rect class="box" x="990" y="606" width="220" height="92" rx="10"/><text x="1006" y="630" class="small" font-weight="600">Chat / enrichment</text><text x="1006" y="650" class="sub">Groq model CHAIN;</text><text x="1006" y="668" class="sub">on 429 → next model</text><text x="1006" y="688" class="sub">token rate-limiter</text>
+  <rect class="box" x="1226" y="606" width="198" height="92" rx="10"/><text x="1242" y="630" class="small" font-weight="600">Embeddings</text><text x="1242" y="650" class="sub">Ollama (M4/ngrok)</text><text x="1242" y="668" class="sub">nomic-embed-text</text><text x="1242" y="688" class="sub">768-dim</text>
+
+  <!-- arrows -->
+  <path class="flow" d="M730,142 L730,166"/>
+  <path class="flow" d="M740,288 L740,310"/>
+  <path class="flow" d="M740,352 L740,374"/>
+  <path class="flowac" d="M594,508 C 700,540 850,360 1090,414"/><text x="820" y="384" class="flbl">enqueue</text>
+  <path class="flowac" d="M1090,508 C 1000,540 900,560 870,604"/><text x="980" y="556" class="flbl">queue</text>
+  <path class="flow" d="M300,508 L300,564"/>
+  <path class="flowac" d="M1100,508 C 1150,540 1150,560 1110,604"/><text x="1170" y="556" class="flbl">LLM</text>
+  <path class="flowac" d="M820,476 C 560,560 500,580 540,604"/><text x="640" y="556" class="flbl">read</text>
+
+  <!-- legend -->
+  <rect x="40" y="752" width="1400" height="330" rx="18" fill="#0d121d" stroke="#222c3f"/>
+  <text x="62" y="782" class="tag">HOW IT WORKS</text>
+  <text x="62" y="814" class="small" font-weight="600">① UPLOAD (instant, no AI)</text>
+  <text x="84" y="836" class="sub">ingest.py STREAMS the JSON with ijson (constant memory, any file size) → upserts by conversation id into Postgres (dedupe). Analytics are exact SQL aggregates.</text>
+  <text x="62" y="872" class="small" font-weight="600">② ENRICH (AI, durable background)</text>
+  <text x="84" y="894" class="sub">POST /api/enrich enqueues one Celery task per conversation onto Redis. Workers pull tasks, call the LLM once each (cached by transcript hash), write</text>
+  <text x="84" y="912" class="sub">enrichment + entities to Postgres. A failed task RETRIES; if the model 429s, the LLM layer FAILS OVER to the next model in the chain. Add workers → faster.</text>
+  <text x="62" y="948" class="small" font-weight="600">③ INDEX + CHAT (AI)</text>
+  <text x="84" y="970" class="sub">index_batch embeds conversations (Ollama) into a pgvector column. A question embeds → pgvector HNSW finds the closest conversations → those + the exact</text>
+  <text x="84" y="988" class="sub">stats are sent to the chat model, which writes a grounded, cited answer. If embeddings are briefly down, it degrades to a stats-only answer (no 500).</text>
+  <text x="62" y="1024" class="small" font-weight="600">WHY IT SCALES</text>
+  <text x="84" y="1046" class="sub">Stateless API (run N copies) · Postgres handles concurrency + indexed queries · pgvector ANN index · Celery workers scale throughput linearly · Redis is</text>
+  <text x="84" y="1064" class="sub">durable (a crash re-runs the task, not lose it) · content-hash caching means re-uploads only process new data · streaming parse bounds memory.</text>
+</svg>
+</div>

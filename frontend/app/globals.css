@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(109, 124, 255, 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(52, 211, 153, 0.05), transparent 55%), #0a0e16;
+  color: #e8edf6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs text-muted;
+  }
+}
+
+/* recharts tooltip + axis polish */
+.recharts-default-tooltip {
+  background: #1a2233 !important;
+  border: 1px solid #222c3f !important;
+  border-radius: 12px !important;
+  color: #e8edf6 !important;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #222c3f; border-radius: 8px; }

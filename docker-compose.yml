@@ -1,0 +1,37 @@
+# Infrastructure for the scalable stack: Postgres (with pgvector) + Redis.
+# Start with:  docker compose up -d
+services:
+  db:
+    image: pgvector/pgvector:pg16          # Postgres 16 with the pgvector extension prebuilt
+    container_name: aragon-db
+    environment:
+      POSTGRES_USER: aragon
+      POSTGRES_PASSWORD: aragon
+      POSTGRES_DB: aragon
+    ports:
+      - "5434:5432"          # 5433 on host (5432 is often taken by a local Postgres)
+    volumes:
+      - aragon_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aragon"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: aragon-redis
+    ports:
+      - "6381:6379"          # 6380 on host (6379 is often taken by a local Redis)
+    volumes:
+      - aragon_redis:/data
+    command: ["redis-server", "--appendonly", "yes"]   # durable: persist the queue
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  aragon_pgdata:
+  aragon_redis:
